@@ -65,116 +65,35 @@
     .custom-scroll::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
-
-    /* Modo Wireframe (Grayscale Blueprint) */
-    body.wireframe-mode {
-      background-color: #f8fafc !important;
-      color: #0f172a !important;
-      font-family: 'Space Mono', monospace !important;
-    }
-    body.wireframe-mode * {
-      border-radius: 2px !important;
-      box-shadow: none !important;
-      transition: none !important;
-    }
-    body.wireframe-mode .brand-head {
-      background: #ffffff !important;
-      border-bottom: 2px solid #0f172a !important;
-      color: #0f172a !important;
-    }
-    body.wireframe-mode .brand-card {
-      background: #ffffff !important;
-      border: 2px dashed #475569 !important;
-      color: #0f172a !important;
-    }
-    body.wireframe-mode .brand-card-header {
-      background: #f1f5f9 !important;
-      color: #0f172a !important;
-      border-bottom: 2px solid #0f172a !important;
-    }
-    body.wireframe-mode .brand-btn-primary {
-      background: #334155 !important;
-      color: #ffffff !important;
-      border: 1px solid #0f172a !important;
-    }
-    body.wireframe-mode .brand-btn-secondary {
-      background: #ffffff !important;
-      color: #0f172a !important;
-      border: 1px solid #475569 !important;
-    }
-    body.wireframe-mode .brand-footer {
-      background: #ffffff !important;
-      color: #334155 !important;
-      border-top: 2px solid #0f172a !important;
-    }
-    body.wireframe-mode .wireframe-badge {
-      display: inline-block !important;
-    }
-    .wireframe-badge {
-      display: none;
-    }
   </style>
 </head>
-<body class="bg-[#F7F9F8] text-slate-800 antialiased min-h-screen flex flex-col font-sans">
-
-  <!-- TOP UTILITY BAR (Barra de control de evaluación para demostración / exportación) -->
-  <div class="bg-slate-900 text-white text-xs px-4 py-2 flex flex-wrap justify-between items-center z-50 shadow-md">
-    <div class="flex items-center gap-3">
-      <span class="font-bold text-amber-400 flex items-center gap-1.5">
-        <i class="fa-solid fa-layer-group"></i> Prototipo Interactivo Evaluación 2
-      </span>
-      <span class="text-slate-400 hidden sm:inline">| Resolución recomendada: 1920×1080 (Full HD)</span>
-      <span id="activeRoleTag" class="px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-emerald-800 text-emerald-200">
-        Sin autenticar (Index)
-      </span>
-    </div>
-    
-    <div class="flex items-center gap-2 mt-1 sm:mt-0">
-      <!-- Fast Switcher para pruebas rápidas -->
-      <div class="flex items-center bg-slate-800 rounded p-1 text-[11px] border border-slate-700">
-        <span class="text-slate-300 mr-2 px-1">Login rápido:</span>
-        <button onclick="quickLogin('user')" class="px-2 py-0.5 rounded bg-emerald-700 hover:bg-emerald-600 font-semibold text-white mr-1 transition">
-          <i class="fa-solid fa-user text-[10px] mr-1"></i> Perfil User
-        </button>
-        <button onclick="quickLogin('admin')" class="px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-500 font-semibold text-white transition">
-          <i class="fa-solid fa-user-shield text-[10px] mr-1"></i> Perfil Admin
-        </button>
-      </div>
-
-      <!-- Toggle Mockup vs Wireframe -->
-      <button id="toggleWireframeBtn" onclick="toggleWireframeMode()" class="px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded font-medium flex items-center gap-1 text-[11px] transition">
-        <i class="fa-solid fa-pen-ruler"></i>
-        <span id="wireframeBtnText">Ver en Modo Wireframe</span>
-      </button>
-    </div>
-  </div>
+<body class="bg-[#F7F9F8] text-slate-800 antialiased min-h-screen flex flex-col font-sans overflow-x-hidden">
 
   <!-- RIU 1: HEAD (Encabezado Superior transversal fijo) -->
   <header class="brand-head bg-[#114031] text-white shadow-lg transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         
         <!-- Extremo superior izquierdo: Logotipo Corporativo -->
-        <div class="flex items-center gap-3">
-          <div class="w-12 h-12 bg-white rounded-xl shadow-inner flex items-center justify-center text-[#114031] font-black text-2xl tracking-tighter">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 bg-white rounded-xl shadow-inner flex items-center justify-center text-[#114031] font-black text-xl sm:text-2xl tracking-tighter">
             <i class="fa-solid fa-cart-shopping text-[#F28C28]"></i>
           </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 class="font-extrabold text-xl tracking-tight leading-none text-white">SÚPER MERCADO <span class="text-[#F28C28]">EXPRESS</span></h1>
-              <span class="wireframe-badge text-[10px] bg-slate-200 text-black px-1.5 py-0.5 rounded uppercase font-mono font-bold">[WF_LOGO]</span>
-            </div>
-            <p class="text-xs text-emerald-200 opacity-90">Sistema Integral de Gestión de Pedidos</p>
+          <div class="min-w-0">
+            <h1 class="font-extrabold text-lg sm:text-xl tracking-tight leading-tight text-white truncate">
+              SÚPER MERCADO <span class="text-[#F28C28]">EXPRESS</span>
+            </h1>
+            <p class="text-[11px] sm:text-xs text-emerald-200 opacity-90 truncate">Sistema Integral de Gestión de Pedidos</p>
           </div>
         </div>
 
         <!-- Extremo superior derecho: Botón Cerrar Sesión (RIU 1, RIU 2, RIU 3) -->
-        <div id="headUserActions" class="hidden items-center gap-4">
+        <div id="headUserActions" class="hidden items-center gap-3 sm:gap-4">
           <div class="text-right hidden md:block">
             <span class="text-xs text-emerald-200">Sesión iniciada como:</span>
             <p id="headUserName" class="font-bold text-sm text-white">Juan Pérez</p>
           </div>
-          <button onclick="handleLogout()" class="px-3.5 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-lg shadow flex items-center gap-2 transition transform active:scale-95" title="Cerrar Sesión (RIU 2)">
+          <button onclick="handleLogout()" class="px-3 py-2 sm:px-3.5 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-lg shadow flex items-center gap-2 transition transform active:scale-95" title="Cerrar Sesión (RIU 2)">
             <i class="fa-solid fa-arrow-right-from-bracket"></i>
             <span>Cerrar sesión</span>
           </button>
@@ -184,7 +103,7 @@
 
       <!-- Barra de navegación dinámica debajo del logo (RIU 1, RIU 8, RIU 9) -->
       <nav id="headNavBar" class="hidden mt-3 pt-2 border-t border-emerald-800/60">
-        <ul id="headNavLinks" class="flex flex-wrap items-center gap-2 text-sm font-medium">
+        <ul id="headNavLinks" class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium">
           <!-- Se inyecta dinámicamente según rol 'user' o 'admin' -->
         </ul>
       </nav>
@@ -192,12 +111,12 @@
   </header>
 
   <!-- BODY: CONTENEDOR DINÁMICO CENTRAL (Ocupa el 100% del área de trabajo activa) -->
-  <main class="flex-grow flex flex-col justify-start max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+  <main class="flex-grow flex flex-col justify-start max-w-7xl w-full mx-auto p-3 sm:p-6 lg:p-8">
     
     <!-- ========================================== -->
     <!-- VISTA 1: LOGIN (RIU 2, Index Inicial)     -->
     <!-- ========================================== -->
-    <section id="view-login" class="fade-in flex flex-col items-center justify-center my-auto py-10">
+    <section id="view-login" class="fade-in flex flex-col items-center justify-center my-auto py-4 sm:py-10">
       <div class="brand-card w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
         <div class="brand-card-header bg-[#114031] text-white p-6 text-center">
           <div class="w-16 h-16 mx-auto mb-3 bg-white/10 rounded-2xl flex items-center justify-center text-3xl text-[#F28C28]">
@@ -205,12 +124,9 @@
           </div>
           <h2 class="text-xl font-bold">Control de Acceso</h2>
           <p class="text-xs text-emerald-200 mt-1">Ingrese sus credenciales registradas</p>
-          <div class="wireframe-badge text-[11px] font-mono text-slate-700 mt-2 bg-slate-200 px-2 py-0.5 rounded inline-block">
-            [RIU-2: FORM_LOGIN]
-          </div>
         </div>
 
-        <div class="p-6 sm:p-8 space-y-5">
+        <div class="p-5 sm:p-8 space-y-5">
           <!-- Campo Usuario -->
           <div>
             <label for="loginUser" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
@@ -237,7 +153,7 @@
               <input type="password" id="loginPass" placeholder="••••••••" 
                      class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#114031] focus:border-[#114031] outline-none text-sm transition">
             </div>
-            <div class="flex justify-between items-center mt-1 text-[11px] text-slate-500">
+            <div class="flex flex-wrap justify-between items-center gap-1 mt-1 text-[11px] text-slate-500">
               <span>Intentos fallidos: <strong id="attemptCounter" class="text-slate-800">0</strong> / 3</span>
               <span class="text-slate-400">Demo clave: 1234</span>
             </div>
@@ -246,7 +162,7 @@
           <!-- Mensaje de error si usuario no existe (RIU 2) -->
           <div id="loginErrorMessage" class="hidden p-3 bg-red-50 border-l-4 border-red-500 text-red-700 text-xs rounded">
             <div class="flex items-center gap-2">
-              <i class="fa-solid fa-triangle-exclamation text-base"></i>
+              <i class="fa-solid fa-triangle-exclamation text-base shrink-0"></i>
               <span id="loginErrorText">El usuario ingresado no existe en la base de datos del sistema.</span>
             </div>
           </div>
@@ -260,7 +176,7 @@
         </div>
 
         <!-- Info Card de apoyo -->
-        <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 text-center text-xs text-slate-500">
+        <div class="bg-slate-50 px-4 sm:px-6 py-3 border-t border-slate-200 text-center text-xs text-slate-500">
           <span>Usuarios válidos: <code class="text-emerald-800 font-bold font-mono">user</code> o <code class="text-emerald-800 font-bold font-mono">admin</code> (Clave: <code class="font-bold font-mono">1234</code>)</span>
         </div>
       </div>
@@ -271,21 +187,21 @@
     <!-- ========================================== -->
     <section id="view-dashboard" class="fade-in hidden space-y-6">
       <!-- Tarjeta de Bienvenida Personalizada (RIU 2) -->
-      <div class="brand-card bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="brand-card bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
             <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
             <span>Sesión Activa Segura</span>
           </div>
-          <h2 id="dashWelcomeMessage" class="text-2xl sm:text-3xl font-extrabold text-[#114031] tracking-tight">
+          <h2 id="dashWelcomeMessage" class="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#114031] tracking-tight break-words">
             Bienvenido USUARIO
           </h2>
-          <p class="text-sm text-slate-600 mt-1 max-w-xl">
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-xl">
             Ha ingresado correctamente al Sistema de Gestión de Pedidos. Su perfil asignado es <strong id="dashProfileLabel" class="uppercase text-[#F28C28]">OPERADOR</strong>. Seleccione una funcionalidad autorizada en el menú superior o pie de página.
           </p>
         </div>
-        <div class="flex items-center gap-3">
-          <div class="p-4 bg-emerald-50 rounded-2xl text-[#114031] text-center border border-emerald-100">
+        <div class="flex items-center gap-3 self-stretch md:self-auto">
+          <div class="p-4 bg-emerald-50 rounded-2xl text-[#114031] text-center border border-emerald-100 w-full md:w-auto">
             <i class="fa-solid fa-circle-check text-3xl text-emerald-600 mb-1"></i>
             <p class="text-xs font-bold">Estado: Conectado</p>
           </div>
@@ -293,7 +209,7 @@
       </div>
 
       <!-- Tarjetas de Acceso Rápido según Rol -->
-      <div id="dashRoleCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id="dashRoleCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         <!-- Render dinámico según perfil -->
       </div>
     </section>
@@ -306,25 +222,22 @@
       
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-200">
         <div>
-          <h2 class="text-2xl font-bold text-[#114031] flex items-center gap-2">
+          <h2 class="text-xl sm:text-2xl font-bold text-[#114031] flex items-center gap-2">
             <i class="fa-solid fa-file-invoice text-[#F28C28]"></i>
             <span id="pedidoFormTitle">Formulario de Pedido de Cliente</span>
           </h2>
           <p class="text-xs text-slate-500">Ingrese los datos del comprador y agregue los artículos al detalle.</p>
         </div>
-        <div class="wireframe-badge text-[11px] font-mono text-slate-700 bg-slate-200 px-2 py-1 rounded">
-          [RIU-4: PEDIDO_FORM]
-        </div>
       </div>
 
       <!-- TARJETA SUPERIOR: Datos del Cliente (RIU 4) -->
-      <div class="brand-card bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+      <div class="brand-card bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4">
         <h3 class="text-sm font-bold uppercase tracking-wider text-[#114031] flex items-center gap-2 border-b pb-2">
           <i class="fa-solid fa-address-card text-emerald-700"></i>
           1. Datos del Cliente
         </h3>
 
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <!-- Nombre Completo -->
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">
@@ -378,15 +291,15 @@
       </div>
 
       <!-- TARJETA INFERIOR: Detalle Pedido (RIU 4) -->
-      <div class="brand-card bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+      <div class="brand-card bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-3">
           <h3 class="text-sm font-bold uppercase tracking-wider text-[#114031] flex items-center gap-2">
             <i class="fa-solid fa-cart-flatbed text-emerald-700"></i>
             2. Detalle del Pedido
           </h3>
           
-          <!-- Botones agregar / eliminar fila (Esquina superior izquierda según regla RIU 4) -->
-          <div class="flex items-center gap-2">
+          <!-- Botones agregar / eliminar fila -->
+          <div class="flex flex-wrap items-center gap-2">
             <button onclick="handleAddOrderRow()" class="brand-btn-secondary px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-[#114031] text-xs font-bold rounded-lg border border-emerald-300 flex items-center gap-1.5 transition">
               <i class="fa-solid fa-plus text-emerald-700"></i>
               <span>Agregar fila</span>
@@ -400,14 +313,14 @@
 
         <!-- Tabla con scroll dinámico si supera 10 productos -->
         <div id="tableOrderScrollContainer" class="overflow-x-auto max-h-[390px] custom-scroll border border-slate-200 rounded-xl">
-          <table class="w-full text-left text-sm border-collapse min-w-[700px]">
+          <table class="w-full text-left text-sm border-collapse min-w-[660px]">
             <thead class="bg-slate-100 text-slate-700 uppercase text-xs sticky top-0 z-10 border-b border-slate-200">
               <tr>
-                <th class="py-3 px-4 w-12 text-center">#</th>
-                <th class="py-3 px-4 w-32">Cantidad</th>
-                <th class="py-3 px-4">Producto (Buscar $\ge$ 3 letras)</th>
-                <th class="py-3 px-4 w-44">Valor Unitario</th>
-                <th class="py-3 px-4 w-44">Valor Venta</th>
+                <th class="py-3 px-3 sm:px-4 w-12 text-center">#</th>
+                <th class="py-3 px-3 sm:px-4 w-28">Cantidad</th>
+                <th class="py-3 px-3 sm:px-4 min-w-[220px]">Producto (Buscar $\ge$ 3 letras)</th>
+                <th class="py-3 px-3 sm:px-4 w-36 sm:w-44">Valor Unitario</th>
+                <th class="py-3 px-3 sm:px-4 w-36 sm:w-44">Valor Venta</th>
               </tr>
             </thead>
             <tbody id="pedidoTableBody" class="divide-y divide-slate-200 bg-white">
@@ -417,33 +330,35 @@
         </div>
 
         <!-- Resumen Total y Acciones Inferiores -->
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-200">
+        <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 pt-4 border-t border-slate-200">
           <div class="text-xs text-slate-500">
             <i class="fa-solid fa-circle-info mr-1 text-[#F28C28]"></i>
             Los productos con stock 0 quedan deshabilitados automáticamente.
           </div>
 
-          <div class="flex flex-wrap items-center gap-4 w-full sm:w-auto justify-end">
+          <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 justify-end">
             <!-- Campo Total Deshabilitado (RIU 4) -->
-            <div class="flex items-center gap-2">
+            <div class="flex items-center justify-between sm:justify-end gap-2">
               <span class="text-sm font-bold text-slate-700 uppercase">Total:</span>
-              <div class="relative">
+              <div class="relative flex-1 sm:flex-initial">
                 <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 font-mono text-sm">$</span>
                 <input type="text" id="pedidoTotalField" readonly value="0" 
-                       class="w-36 pl-8 pr-3 py-2 bg-slate-100 border border-slate-300 rounded-lg text-sm font-bold text-slate-800 text-right font-mono cursor-not-allowed">
+                       class="w-full sm:w-36 pl-8 pr-3 py-2 bg-slate-100 border border-slate-300 rounded-lg text-sm font-bold text-slate-800 text-right font-mono cursor-not-allowed">
               </div>
             </div>
 
             <!-- Botones Borrar y Enviar -->
-            <button onclick="openModalClearOrder()" 
-                    class="brand-btn-secondary px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-lg border border-slate-300 transition">
-              <i class="fa-solid fa-rotate-left mr-1"></i> Borrar
-            </button>
-            <button onclick="handleSubmitOrder()" 
-                    class="brand-btn-primary px-6 py-2 bg-[#F28C28] hover:bg-[#D97619] text-white text-sm font-bold rounded-lg shadow transition flex items-center gap-2">
-              <i class="fa-solid fa-paper-plane"></i>
-              <span id="pedidoSubmitBtnText">Enviar Pedido</span>
-            </button>
+            <div class="flex flex-col sm:flex-row gap-2 sm:gap-3">
+              <button onclick="openModalClearOrder()" 
+                      class="brand-btn-secondary w-full sm:w-auto px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-lg border border-slate-300 transition justify-center flex items-center">
+                <i class="fa-solid fa-rotate-left mr-1"></i> Borrar
+              </button>
+              <button onclick="handleSubmitOrder()" 
+                      class="brand-btn-primary w-full sm:w-auto px-6 py-2 bg-[#F28C28] hover:bg-[#D97619] text-white text-sm font-bold rounded-lg shadow transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span id="pedidoSubmitBtnText">Enviar Pedido</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -458,21 +373,18 @@
     <section id="view-pedidos-ingresados" class="fade-in hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-200">
         <div>
-          <h2 class="text-2xl font-bold text-[#114031] flex items-center gap-2">
+          <h2 class="text-xl sm:text-2xl font-bold text-[#114031] flex items-center gap-2">
             <i class="fa-solid fa-list-check text-[#F28C28]"></i>
             <span>Historial de Pedidos Ingresados</span>
           </h2>
           <p class="text-xs text-slate-500">Listado de órdenes registradas en el sistema. Seleccione una fila para modificar o eliminar.</p>
         </div>
-        <div class="wireframe-badge text-[11px] font-mono text-slate-700 bg-slate-200 px-2 py-1 rounded">
-          [RIU-5: PEDIDOS_HISTORIAL]
-        </div>
       </div>
 
-      <div class="brand-card bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+      <div class="brand-card bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4">
         <!-- Tabla con Checkbox de selección única -->
         <div class="overflow-x-auto border border-slate-200 rounded-xl">
-          <table class="w-full text-left text-sm border-collapse min-w-[760px]">
+          <table class="w-full text-left text-sm border-collapse min-w-[700px]">
             <thead class="bg-slate-100 text-slate-700 uppercase text-xs border-b border-slate-200">
               <tr>
                 <th class="py-3 px-4 w-12 text-center">Sel</th>
@@ -490,19 +402,19 @@
         </div>
 
         <!-- Botones de Acción al Final (Editar y Eliminar) -->
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-200">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-slate-200">
           <div class="text-xs text-slate-500">
             <span class="font-semibold text-slate-700"><i class="fa-solid fa-circle-exclamation text-amber-500 mr-1"></i> Regla RIU 5:</span>
             El sistema prohíbe seleccionar 2 o más filas simultáneamente. Solo puede operar con 1 pedido seleccionado.
           </div>
-          <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 justify-end">
             <button onclick="handleEditPedidoSelected()" 
-                    class="brand-btn-secondary px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-[#114031] text-sm font-bold rounded-lg border border-emerald-300 flex items-center gap-2 transition">
+                    class="brand-btn-secondary w-full sm:w-auto px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-[#114031] text-sm font-bold rounded-lg border border-emerald-300 flex items-center justify-center gap-2 transition">
               <i class="fa-solid fa-pen-to-square"></i>
               <span>Editar</span>
             </button>
             <button onclick="handleDeletePedidoSelected()" 
-                    class="brand-btn-secondary px-4 py-2 bg-red-50 hover:bg-red-100 text-red-700 text-sm font-bold rounded-lg border border-red-300 flex items-center gap-2 transition">
+                    class="brand-btn-secondary w-full sm:w-auto px-4 py-2 bg-red-50 hover:bg-red-100 text-red-700 text-sm font-bold rounded-lg border border-red-300 flex items-center justify-center gap-2 transition">
               <i class="fa-solid fa-trash-can"></i>
               <span>Eliminar</span>
             </button>
@@ -521,20 +433,17 @@
       <div id="subview-productos-list" class="space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-200">
           <div>
-            <h2 class="text-2xl font-bold text-[#114031] flex items-center gap-2">
+            <h2 class="text-xl sm:text-2xl font-bold text-[#114031] flex items-center gap-2">
               <i class="fa-solid fa-boxes-stacked text-[#F28C28]"></i>
               <span>Catálogo Maestro de Productos</span>
             </h2>
             <p class="text-xs text-slate-500">Gestión de inventario de supermercado y validaciones de disponibilidad.</p>
           </div>
-          <div class="wireframe-badge text-[11px] font-mono text-slate-700 bg-slate-200 px-2 py-1 rounded">
-            [RIU-6: PRODUCTOS_TABLA]
-          </div>
         </div>
 
-        <div class="brand-card bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+        <div class="brand-card bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4">
           <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left text-sm border-collapse min-w-[700px]">
+            <table class="w-full text-left text-sm border-collapse min-w-[660px]">
               <thead class="bg-slate-100 text-slate-700 uppercase text-xs border-b border-slate-200">
                 <tr>
                   <th class="py-3 px-4 w-12 text-center">Sel</th>
@@ -552,24 +461,24 @@
           </div>
 
           <!-- Botones Ingresar, Editar, Eliminar (RIU 6) -->
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-200">
+          <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 pt-3 border-t border-slate-200">
             <div class="text-xs text-slate-500">
               <i class="fa-solid fa-shield-halved mr-1 text-[#114031]"></i>
               Productos en uso en pedidos o despachos no pueden deshabilitarse ni modificar su valor histórico.
             </div>
-            <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 justify-end">
               <button onclick="openFormProducto('nuevo')" 
-                      class="brand-btn-primary px-4 py-2 bg-[#F28C28] hover:bg-[#D97619] text-white text-sm font-bold rounded-lg shadow flex items-center gap-2 transition">
+                      class="brand-btn-primary w-full sm:w-auto px-4 py-2 bg-[#F28C28] hover:bg-[#D97619] text-white text-sm font-bold rounded-lg shadow flex items-center justify-center gap-2 transition">
                 <i class="fa-solid fa-plus"></i>
                 <span>Ingresar</span>
               </button>
               <button onclick="handleEditProductoSelected()" 
-                      class="brand-btn-secondary px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-[#114031] text-sm font-bold rounded-lg border border-emerald-300 flex items-center gap-2 transition">
+                      class="brand-btn-secondary w-full sm:w-auto px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-[#114031] text-sm font-bold rounded-lg border border-emerald-300 flex items-center justify-center gap-2 transition">
                 <i class="fa-solid fa-pen-to-square"></i>
                 <span>Editar</span>
               </button>
               <button onclick="handleDeleteProductoSelected()" 
-                      class="brand-btn-secondary px-4 py-2 bg-red-50 hover:bg-red-100 text-red-700 text-sm font-bold rounded-lg border border-red-300 flex items-center gap-2 transition">
+                      class="brand-btn-secondary w-full sm:w-auto px-4 py-2 bg-red-50 hover:bg-red-100 text-red-700 text-sm font-bold rounded-lg border border-red-300 flex items-center justify-center gap-2 transition">
                 <i class="fa-solid fa-trash-can"></i>
                 <span>Eliminar</span>
               </button>
@@ -582,18 +491,15 @@
       <div id="subview-producto-form" class="hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-200">
           <div>
-            <h2 id="productoFormTitle" class="text-2xl font-bold text-[#114031] flex items-center gap-2">
+            <h2 id="productoFormTitle" class="text-xl sm:text-2xl font-bold text-[#114031] flex items-center gap-2">
               <i class="fa-solid fa-box-open text-[#F28C28]"></i>
               <span>Ingresar Nuevo Producto</span>
             </h2>
             <p class="text-xs text-slate-500">Formulario de registro y actualización en el catálogo.</p>
           </div>
-          <div class="wireframe-badge text-[11px] font-mono text-slate-700 bg-slate-200 px-2 py-1 rounded">
-            [RIU-6.1/6.2: FORM_PRODUCTO]
-          </div>
         </div>
 
-        <div class="brand-card max-w-2xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5">
+        <div class="brand-card max-w-2xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-5">
           <!-- Campo Producto Número -->
           <div>
             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
@@ -646,19 +552,19 @@
           </div>
 
           <!-- Botones Borrar, Volver, Guardar (RIU 6.1) -->
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-slate-200">
             <button onclick="openModalClearProdForm()" 
-                    class="brand-btn-secondary px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg border border-slate-300 transition">
+                    class="brand-btn-secondary w-full sm:w-auto px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg border border-slate-300 transition justify-center flex items-center">
               <i class="fa-solid fa-rotate-left mr-1"></i> Borrar
             </button>
 
-            <div class="flex items-center gap-2">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
               <button onclick="openModalReturnProdList()" 
-                      class="brand-btn-secondary px-4 py-2 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-lg border border-slate-300 transition">
+                      class="brand-btn-secondary w-full sm:w-auto px-4 py-2 bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold rounded-lg border border-slate-300 transition justify-center flex items-center">
                 <i class="fa-solid fa-arrow-left mr-1"></i> Volver
               </button>
               <button onclick="handleSaveProducto()" 
-                      class="brand-btn-primary px-6 py-2 bg-[#F28C28] hover:bg-[#D97619] text-white text-xs font-bold rounded-lg shadow transition">
+                      class="brand-btn-primary w-full sm:w-auto px-6 py-2 bg-[#F28C28] hover:bg-[#D97619] text-white text-xs font-bold rounded-lg shadow transition justify-center flex items-center">
                 <i class="fa-solid fa-floppy-disk mr-1"></i> Guardar
               </button>
             </div>
@@ -681,18 +587,15 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#114031] text-white">PASO 1</span>
-              <h2 class="text-2xl font-bold text-[#114031]">Listado de Pedidos para Procesar</h2>
+              <h2 class="text-xl sm:text-2xl font-bold text-[#114031]">Listado de Pedidos para Procesar</h2>
             </div>
             <p class="text-xs text-slate-500 mt-1">Seleccione un único pedido de la lista para gestionar su validación técnica.</p>
           </div>
-          <div class="wireframe-badge text-[11px] font-mono text-slate-700 bg-slate-200 px-2 py-1 rounded">
-            [RIU-7: PROCESAR_PASO_1]
-          </div>
         </div>
 
-        <div class="brand-card bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+        <div class="brand-card bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-4">
           <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left text-sm border-collapse min-w-[700px]">
+            <table class="w-full text-left text-sm border-collapse min-w-[660px]">
               <thead class="bg-slate-100 text-slate-700 uppercase text-xs border-b border-slate-200">
                 <tr>
                   <th class="py-3 px-4 w-12 text-center">Sel</th>
@@ -710,12 +613,12 @@
           </div>
 
           <!-- Botón Procesar abajo de la tabla (RIU 7) -->
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-200">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-slate-200">
             <div class="text-xs text-slate-500">
               <i class="fa-solid fa-lock text-slate-400 mr-1"></i> El botón Procesar se activará únicamente al marcar un checkbox de la tabla.
             </div>
             <button id="btnProcPaso1" onclick="handleGoToPaso2()" disabled
-                    class="brand-btn-primary px-6 py-2.5 bg-slate-300 text-slate-500 cursor-not-allowed font-bold text-sm rounded-lg transition flex items-center gap-2">
+                    class="brand-btn-primary w-full sm:w-auto px-6 py-2.5 bg-slate-300 text-slate-500 cursor-not-allowed font-bold text-sm rounded-lg transition flex items-center justify-center gap-2">
               <span>Procesar Pedido</span>
               <i class="fa-solid fa-arrow-right"></i>
             </button>
@@ -729,30 +632,27 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#F28C28] text-white">PASO 2</span>
-              <h2 class="text-2xl font-bold text-[#114031]">Visto Bueno y Derivación de Pedido</h2>
+              <h2 class="text-xl sm:text-2xl font-bold text-[#114031]">Visto Bueno y Derivación de Pedido</h2>
             </div>
             <p class="text-xs text-slate-500 mt-1">Revisión en solo lectura del pedido y asignación de destino de despacho.</p>
           </div>
-          <div class="wireframe-badge text-[11px] font-mono text-slate-700 bg-slate-200 px-2 py-1 rounded">
-            [RIU-7: PROCESAR_PASO_2]
-          </div>
         </div>
 
-        <div class="brand-card bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
+        <div class="brand-card bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-6">
           
           <!-- Datos del Pedido Seleccionado (Solo lectura) -->
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
-            <div class="flex justify-between items-center border-b border-slate-200 pb-2">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200 pb-2">
               <h3 class="text-xs font-bold text-[#114031] uppercase tracking-wider">
                 <i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Pedido Seleccionado para Auditoría: <span id="p2PedidoNum" class="font-mono text-[#F28C28]">PED-001</span>
               </h3>
               <span class="text-xs bg-slate-200 text-slate-700 font-semibold px-2 py-0.5 rounded">Solo Lectura</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
               <div>
                 <span class="text-slate-500 block">Cliente:</span>
-                <strong id="p2ClientNombre" class="text-slate-800 text-sm">--</strong>
+                <strong id="p2ClientNombre" class="text-slate-800 text-sm break-words">--</strong>
               </div>
               <div>
                 <span class="text-slate-500 block">RUN:</span>
@@ -760,22 +660,22 @@
               </div>
               <div>
                 <span class="text-slate-500 block">Teléfono:</span>
-                <strong id="p2ClientTelefono" class="text-slate-800 font-mono">--</strong>
+                <strong id="p2ClientTelefono" class="text-slate-800 font-mono text-sm">--</strong>
               </div>
               <div>
                 <span class="text-slate-500 block">Correo Electrónico:</span>
-                <strong id="p2ClientEmail" class="text-slate-800">--</strong>
+                <strong id="p2ClientEmail" class="text-slate-800 break-all">--</strong>
               </div>
             </div>
 
             <div>
               <span class="text-slate-500 text-xs block">Dirección:</span>
-              <strong id="p2ClientDireccion" class="text-slate-800 text-xs">--</strong>
+              <strong id="p2ClientDireccion" class="text-slate-800 text-xs break-words">--</strong>
             </div>
 
             <!-- Tabla de artículos del pedido (solo lectura) -->
             <div class="overflow-x-auto border border-slate-200 rounded-lg bg-white mt-3">
-              <table class="w-full text-left text-xs border-collapse">
+              <table class="w-full text-left text-xs border-collapse min-w-[460px]">
                 <thead class="bg-slate-100 text-slate-600 uppercase">
                   <tr>
                     <th class="p-2.5">Cant.</th>
@@ -798,12 +698,12 @@
           </div>
 
           <!-- Selectores dependientes: V.B. y Enviar (RIU 7) -->
-          <div class="bg-emerald-50/50 border border-emerald-200 rounded-xl p-5 space-y-4">
+          <div class="bg-emerald-50/50 border border-emerald-200 rounded-xl p-4 sm:p-5 space-y-4">
             <h4 class="text-xs font-bold uppercase tracking-wider text-[#114031]">
               <i class="fa-solid fa-clipboard-check mr-1 text-[#F28C28]"></i> Validación de Auditoría y Destino
             </h4>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               <!-- Selector V.B. (Sí / No / Pendiente) -->
               <div>
                 <label for="selectVB" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
@@ -836,15 +736,15 @@
           </div>
 
           <!-- Botones Volver y Aceptar (RIU 7) -->
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-200">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-slate-200">
             <button onclick="handleBackToPaso1()" 
-                    class="brand-btn-secondary px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-lg border border-slate-300 transition flex items-center gap-2">
+                    class="brand-btn-secondary w-full sm:w-auto px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-lg border border-slate-300 transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-arrow-left"></i>
               <span>Volver (Paso 1)</span>
             </button>
 
             <button id="btnAceptarProc" onclick="handleConfirmProcesamiento()" disabled
-                    class="brand-btn-primary px-8 py-2.5 bg-slate-300 text-slate-500 cursor-not-allowed text-sm font-bold rounded-lg transition flex items-center gap-2">
+                    class="brand-btn-primary w-full sm:w-auto px-8 py-2.5 bg-slate-300 text-slate-500 cursor-not-allowed text-sm font-bold rounded-lg transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-check-double"></i>
               <span>Aceptar Procesamiento</span>
             </button>
@@ -863,7 +763,7 @@
 
   <!-- Modal Bloqueo Cuenta (RIU 2: 3 intentos fallidos) -->
   <div id="modalLockout" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="brand-card bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-2xl border-2 border-red-500 space-y-4 animate-bounce-short">
+    <div class="brand-card bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 text-center shadow-2xl border-2 border-red-500 space-y-4">
       <div class="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto text-3xl">
         <i class="fa-solid fa-user-lock"></i>
       </div>
@@ -871,7 +771,7 @@
       <p class="text-xs text-slate-600">
         Ha superado el límite permitido de <strong>3 intentos fallidos consecutivos</strong>. Por motivos de seguridad bancaria e institucional, su cuenta ha sido temporalmente restringida.
       </p>
-      <div class="bg-red-50 p-3 rounded-lg text-[11px] text-red-800 font-mono">
+      <div class="bg-red-50 p-3 rounded-lg text-[11px] text-red-800 font-mono break-all">
         Error Code: ERR_AUTH_LOCKOUT_MAX_ATTEMPTS
       </div>
       <button onclick="closeLockoutModal()" class="w-full py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold text-sm rounded-lg transition">
@@ -882,7 +782,7 @@
 
   <!-- Modal Error Campos Faltantes (RIU 4) -->
   <div id="modalFormError" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="brand-card bg-white rounded-2xl max-w-md w-full p-6 text-center shadow-2xl border border-red-300 space-y-4">
+    <div class="brand-card bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 text-center shadow-2xl border border-red-300 space-y-4">
       <div class="w-14 h-14 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto text-2xl">
         <i class="fa-solid fa-triangle-exclamation"></i>
       </div>
@@ -898,7 +798,7 @@
 
   <!-- Modal Confirmación Borrar Pedido Formulario (RIU 4) -->
   <div id="modalConfirmClear" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="brand-card bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl border border-slate-200 space-y-4">
+    <div class="brand-card bg-white rounded-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 text-center shadow-2xl border border-slate-200 space-y-4">
       <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto text-2xl">
         <i class="fa-solid fa-trash-arrow-up"></i>
       </div>
@@ -906,11 +806,11 @@
       <p class="text-xs text-slate-500">
         Esta acción restablecerá los datos del cliente y vaciará el detalle de productos ingresados.
       </p>
-      <div class="flex gap-2">
-        <button onclick="closeGenericModal('modalConfirmClear')" class="w-1/2 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg transition">
+      <div class="flex flex-col sm:flex-row gap-2">
+        <button onclick="closeGenericModal('modalConfirmClear')" class="w-full sm:w-1/2 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg transition">
           Cancelar
         </button>
-        <button onclick="executeClearOrderForm()" class="w-1/2 py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-lg transition">
+        <button onclick="executeClearOrderForm()" class="w-full sm:w-1/2 py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-lg transition">
           Sí, Borrar
         </button>
       </div>
@@ -919,7 +819,7 @@
 
   <!-- Modal Confirmación Eliminación Registro (RIU 5 & RIU 6.3) -->
   <div id="modalConfirmDeleteRow" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="brand-card bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl border border-red-300 space-y-4">
+    <div class="brand-card bg-white rounded-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 text-center shadow-2xl border border-red-300 space-y-4">
       <div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto text-2xl">
         <i class="fa-solid fa-triangle-exclamation"></i>
       </div>
@@ -927,11 +827,11 @@
       <p id="deleteModalDescription" class="text-xs text-slate-600">
         ¿Está seguro que desea eliminar este registro de la base de datos? Esta acción no se puede deshacer.
       </p>
-      <div class="flex gap-2">
-        <button onclick="closeGenericModal('modalConfirmDeleteRow')" class="w-1/2 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg transition">
+      <div class="flex flex-col sm:flex-row gap-2">
+        <button onclick="closeGenericModal('modalConfirmDeleteRow')" class="w-full sm:w-1/2 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg transition">
           Cancelar
         </button>
-        <button id="btnConfirmDeleteExec" onclick="executePendingDelete()" class="w-1/2 py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-lg transition">
+        <button id="btnConfirmDeleteExec" onclick="executePendingDelete()" class="w-full sm:w-1/2 py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-lg transition">
           Eliminar Definitivamente
         </button>
       </div>
@@ -940,7 +840,7 @@
 
   <!-- Modal Confirmación Volver en Productos (RIU 6.1) -->
   <div id="modalConfirmVolverProd" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="brand-card bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl border border-slate-200 space-y-4">
+    <div class="brand-card bg-white rounded-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 text-center shadow-2xl border border-slate-200 space-y-4">
       <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto text-2xl">
         <i class="fa-solid fa-arrow-left"></i>
       </div>
@@ -948,11 +848,11 @@
       <p class="text-xs text-slate-500">
         Los cambios no guardados se perderán si regresa a la tabla maestra.
       </p>
-      <div class="flex gap-2">
-        <button onclick="closeGenericModal('modalConfirmVolverProd')" class="w-1/2 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg transition">
+      <div class="flex flex-col sm:flex-row gap-2">
+        <button onclick="closeGenericModal('modalConfirmVolverProd')" class="w-full sm:w-1/2 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg transition">
           Permanecer Aquí
         </button>
-        <button onclick="executeVolverProdList()" class="w-1/2 py-2 bg-[#114031] hover:bg-emerald-900 text-white font-bold text-xs rounded-lg transition">
+        <button onclick="executeVolverProdList()" class="w-full sm:w-1/2 py-2 bg-[#114031] hover:bg-emerald-900 text-white font-bold text-xs rounded-lg transition">
           Confirmar y Volver
         </button>
       </div>
@@ -961,7 +861,7 @@
 
   <!-- Modal Alerta de Selección Requerida (RIU 5, 6, 7) -->
   <div id="modalSelectWarning" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="brand-card bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl border border-amber-300 space-y-4">
+    <div class="brand-card bg-white rounded-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 text-center shadow-2xl border border-amber-300 space-y-4">
       <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto text-2xl">
         <i class="fa-solid fa-square-check"></i>
       </div>
@@ -976,11 +876,11 @@
   </div>
 
   <!-- Modal Notificación Toast de Éxito -->
-  <div id="toastSuccess" class="hidden fixed bottom-6 right-6 z-50 bg-[#114031] text-white px-5 py-3.5 rounded-xl shadow-2xl border border-emerald-500 flex items-center gap-3">
-    <i class="fa-solid fa-circle-check text-xl text-[#F28C28]"></i>
-    <div>
-      <h4 class="text-xs font-bold uppercase tracking-wider" id="toastTitle">Operación Exitosa</h4>
-      <p class="text-xs text-emerald-200" id="toastDesc">El registro ha sido actualizado correctamente.</p>
+  <div id="toastSuccess" class="hidden fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 bg-[#114031] text-white px-4 sm:px-5 py-3.5 rounded-xl shadow-2xl border border-emerald-500 flex items-center gap-3 max-w-md">
+    <i class="fa-solid fa-circle-check text-xl text-[#F28C28] shrink-0"></i>
+    <div class="min-w-0">
+      <h4 class="text-xs font-bold uppercase tracking-wider truncate" id="toastTitle">Operación Exitosa</h4>
+      <p class="text-xs text-emerald-200 break-words" id="toastDesc">El registro ha sido actualizado correctamente.</p>
     </div>
   </div>
 
@@ -988,8 +888,8 @@
   <!-- RIU 1: FOOT (Pie de Página transversal)    -->
   <!-- ========================================== -->
   <footer class="brand-footer bg-[#114031] text-slate-200 text-xs border-t border-emerald-900 mt-auto transition-colors duration-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-center md:text-left">
         
         <!-- Columna 1: Redes Sociales e Hipervínculos de Interés (RIU 1) -->
         <div class="space-y-2">
@@ -997,7 +897,7 @@
             <i class="fa-solid fa-globe text-[#F28C28]"></i> Redes y Enlaces de Interés
           </h4>
           <p class="text-emerald-200/80 text-[11px]">Canales de contacto institucional y soporte técnico:</p>
-          <div class="flex items-center justify-center md:justify-start gap-4 pt-2">
+          <div class="flex items-center justify-center md:justify-start gap-3 sm:gap-4 pt-2">
             <a href="https://facebook.com" target="_blank" class="w-8 h-8 rounded-full bg-emerald-900 hover:bg-[#F28C28] text-white flex items-center justify-center transition" title="Facebook">
               <i class="fa-brands fa-facebook-f text-xs"></i>
             </a>
@@ -1048,16 +948,14 @@
       currentUser: null,       // { user: 'user'|'admin', name: string, role: 'user'|'admin' }
       activeView: 'login',     // 'login' | 'dashboard' | 'pedidos' | 'pedidos-ingresados' | 'productos' | 'procesamiento'
       failedAttempts: 0,       // Contador fallos login
-      isWireframe: false,      // Modo boceto
       editingPedidoIndex: null,// Cuando se edita desde Pedidos Ingresados
       editingProdIndex: null,  // Cuando se edita desde Productos
       
       // Catálogo inicial de productos (RIU 4, 6)
-      // Regla: si cantidad = 0, pasa automáticamente a Deshabilitado
       productos: [
         { id: 'PRD-001', nombre: 'Tallarines N° 5 400g', cantidad: 45, valor: 990, estado: 'Habilitado', enUso: true },
         { id: 'PRD-002', nombre: 'Tallo de Apio Fresco', cantidad: 20, valor: 1490, estado: 'Habilitado', enUso: true },
-        { id: 'PRD-003', nombre: 'Tallo de Brócoli Selección', cantidad: 0, valor: 1890, estado: 'Deshabilitado', enUso: false }, // Stock 0
+        { id: 'PRD-003', nombre: 'Tallo de Brócoli Selección', cantidad: 0, valor: 1890, estado: 'Deshabilitado', enUso: false },
         { id: 'PRD-004', nombre: 'Tallo de Perejil Granel', cantidad: 35, valor: 690, estado: 'Habilitado', enUso: false },
         { id: 'PRD-005', nombre: 'Arroz Grado 1 1kg', cantidad: 80, valor: 1590, estado: 'Habilitado', enUso: true },
         { id: 'PRD-006', nombre: 'Aceite Maravilla 900ml', cantidad: 50, valor: 2890, estado: 'Habilitado', enUso: false }
@@ -1077,7 +975,7 @@
             { id: 'PRD-005', nombre: 'Arroz Grado 1 1kg', cantidad: 2, unitario: 1590, subtotal: 3180 }
           ],
           total: 7140,
-          estadoFlujo: 'Pendiente' // 'Pendiente' | 'Procesado'
+          estadoFlujo: 'Pendiente'
         },
         {
           id: 'PED-1002',
@@ -1125,7 +1023,6 @@
       const errBox = document.getElementById('loginErrorMessage');
       const errText = document.getElementById('loginErrorText');
 
-      // Validar si usuario existe
       let authenticated = null;
       if ((userInput === 'user' || userInput === 'usuario') && passInput === '1234') {
         authenticated = { user: 'user', name: 'Jeremy Gaete (User)', role: 'user' };
@@ -1134,7 +1031,6 @@
       }
 
       if (authenticated) {
-        // Éxito en login
         STATE.currentUser = authenticated;
         STATE.failedAttempts = 0;
         document.getElementById('attemptCounter').innerText = '0';
@@ -1142,16 +1038,13 @@
         document.getElementById('loginUser').value = '';
         document.getElementById('loginPass').value = '';
 
-        // Cargar vista Dashboard (RIU 2)
         showNotification('Autenticación Exitosa', `Bienvenido al sistema ${authenticated.name}`);
         navigateView('dashboard');
       } else {
-        // Fallo en credenciales
         STATE.failedAttempts++;
         document.getElementById('attemptCounter').innerText = STATE.failedAttempts;
 
         if (STATE.failedAttempts >= 3) {
-          // Bloqueo tras 3 intentos (RIU 2)
           document.getElementById('modalLockout').classList.remove('hidden');
           errBox.classList.add('hidden');
         } else {
@@ -1165,17 +1058,6 @@
       }
     }
 
-    function quickLogin(role) {
-      if (role === 'user') {
-        STATE.currentUser = { user: 'user', name: 'Jeremy Gaete (User)', role: 'user' };
-      } else {
-        STATE.currentUser = { user: 'admin', name: 'Administrador General', role: 'admin' };
-      }
-      STATE.failedAttempts = 0;
-      document.getElementById('attemptCounter').innerText = '0';
-      navigateView('dashboard');
-    }
-
     function closeLockoutModal() {
       document.getElementById('modalLockout').classList.add('hidden');
       STATE.failedAttempts = 0;
@@ -1186,7 +1068,6 @@
     }
 
     function handleLogout() {
-      // RIU 1 & 2: Volver a Index Login vacío
       STATE.currentUser = null;
       STATE.activeView = 'login';
       initOrderFormRows();
@@ -1198,7 +1079,6 @@
        4. NAVEGACIÓN Y FILTRADO POR ROLES (RIU 1, 8, 9, 10)
        ------------------------------------------------------------- */
     function navigateView(viewName) {
-      // Verificación de Barrera Estricta de Perfiles (RIU 10)
       if (viewName !== 'login') {
         if (!STATE.currentUser) {
           showNotification('Acceso Denegado', 'Debe iniciar sesión primero.');
@@ -1207,13 +1087,11 @@
           return;
         }
 
-        // Restricción perfil user (Solo: Home, Pedidos, Pedidos Ingresados)
         if (STATE.currentUser.role === 'user' && (viewName === 'productos' || viewName === 'procesamiento')) {
           showNotification('Acceso No Autorizado', 'Su perfil no tiene permisos para el módulo de administración.');
           return;
         }
 
-        // Restricción perfil admin (Solo: Home, Productos, Procesamiento de Pedido)
         if (STATE.currentUser.role === 'admin' && (viewName === 'pedidos' || viewName === 'pedidos-ingresados')) {
           showNotification('Acceso No Autorizado', 'El perfil Administrador no opera directamente el formulario de pedidos.');
           return;
@@ -1238,30 +1116,20 @@
         }
       });
 
-      // Actualizar Header y Footer según login y rol (RIU 1, 8, 9)
       const headUserActions = document.getElementById('headUserActions');
       const headNavBar = document.getElementById('headNavBar');
       const headNavLinks = document.getElementById('headNavLinks');
       const footerNavLinks = document.getElementById('footerNavLinks');
-      const activeRoleTag = document.getElementById('activeRoleTag');
 
       if (!STATE.currentUser) {
         headUserActions.classList.add('hidden');
         headNavBar.classList.add('hidden');
-        activeRoleTag.innerText = 'Sin autenticar (Index)';
-        activeRoleTag.className = 'px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-slate-700 text-slate-300';
         footerNavLinks.innerHTML = '<span class="text-slate-400 italic">Inicie sesión para desplegar accesos autorizados</span>';
       } else {
         headUserActions.classList.remove('hidden');
         headNavBar.classList.remove('hidden');
         document.getElementById('headUserName').innerText = STATE.currentUser.name;
 
-        activeRoleTag.innerText = `Rol: ${STATE.currentUser.role.toUpperCase()}`;
-        activeRoleTag.className = STATE.currentUser.role === 'admin' 
-          ? 'px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-amber-500 text-slate-900'
-          : 'px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-emerald-700 text-white';
-
-        // Generar enlaces del menú dinámico del HEAD (RIU 1, 8, 9)
         let links = [];
         if (STATE.currentUser.role === 'user') {
           links = [
@@ -1277,8 +1145,7 @@
           ];
         }
 
-        // Render Head Nav
-        headNavLinks.innerHTML = links.map((l, idx) => {
+        headNavLinks.innerHTML = links.map(l => {
           const isActive = STATE.activeView === l.id;
           const activeClass = isActive 
             ? 'bg-white/20 text-[#F28C28] border-b-2 border-[#F28C28] font-bold' 
@@ -1286,7 +1153,7 @@
           return `
             <li>
               <button onclick="navigateView('${l.id}')" 
-                      class="px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 transition ${activeClass}">
+                      class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition ${activeClass}">
                 <i class="fa-solid ${l.icon} text-xs"></i>
                 <span>${l.label}</span>
               </button>
@@ -1294,7 +1161,6 @@
           `;
         }).join('');
 
-        // Render Footer Nav Links (RIU 1: replicados en hipervínculos)
         footerNavLinks.innerHTML = links.map(l => {
           return `
             <a href="javascript:void(0)" onclick="navigateView('${l.id}')" class="hover:text-white transition flex items-center gap-1.5">
@@ -1304,13 +1170,11 @@
           `;
         }).join('');
 
-        // Actualizar Dashboard si está activo
         if (STATE.activeView === 'dashboard') {
           renderDashboardContent(links);
         }
       }
 
-      // Render de módulos específicos
       if (STATE.activeView === 'pedidos') {
         renderOrderTable();
       } else if (STATE.activeView === 'pedidos-ingresados') {
@@ -1332,7 +1196,7 @@
       const cardsCont = document.getElementById('dashRoleCards');
       cardsCont.innerHTML = links.filter(l => l.id !== 'dashboard').map(l => {
         return `
-          <div class="brand-card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div class="brand-card bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-xl bg-emerald-50 text-[#114031] flex items-center justify-center text-xl mb-3">
                 <i class="fa-solid ${l.icon}"></i>
@@ -1355,22 +1219,21 @@
        ------------------------------------------------------------- */
     function renderOrderTable() {
       const tbody = document.getElementById('pedidoTableBody');
-      const activeProducts = STATE.productos.filter(p => p.cantidad > 0 && p.estado === 'Habilitado');
 
       tbody.innerHTML = STATE.orderFormRows.map((row, index) => {
         return `
           <tr class="hover:bg-slate-50">
-            <td class="py-2 px-4 text-center text-xs font-mono text-slate-400">${index + 1}</td>
+            <td class="py-2 px-3 sm:px-4 text-center text-xs font-mono text-slate-400">${index + 1}</td>
             
             <!-- Cantidad (Editable, max 100) -->
-            <td class="py-2 px-4">
+            <td class="py-2 px-3 sm:px-4">
               <input type="number" min="1" max="100" value="${row.cantidad}" placeholder="Cant."
                      onchange="updateOrderRow(${index}, 'cantidad', this.value)"
-                     class="w-24 px-2.5 py-1.5 border border-slate-300 rounded text-sm text-center font-mono focus:border-[#114031] outline-none">
+                     class="w-20 sm:w-24 px-2 py-1.5 border border-slate-300 rounded text-sm text-center font-mono focus:border-[#114031] outline-none">
             </td>
 
             <!-- Producto: Selector desplegable con buscador predictivo >= 3 letras (RIU 4) -->
-            <td class="py-2 px-4">
+            <td class="py-2 px-3 sm:px-4">
               <div class="relative">
                 <input type="text" 
                        id="prod-input-${index}"
@@ -1378,22 +1241,22 @@
                        placeholder="Escriba mín. 3 letras (ej: tal)" 
                        oninput="handleProductSearchInput(${index}, this.value)"
                        autocomplete="off"
-                       class="w-full px-3 py-1.5 border border-slate-300 rounded text-sm focus:border-[#114031] outline-none">
+                       class="w-full min-w-[180px] px-3 py-1.5 border border-slate-300 rounded text-sm focus:border-[#114031] outline-none">
                 
                 <!-- Dropdown de coincidencias consecutivas -->
-                <div id="prod-dropdown-${index}" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-300 rounded-lg shadow-xl z-20 max-h-48 overflow-y-auto text-xs divide-y divide-slate-100">
+                <div id="prod-dropdown-${index}" class="hidden fixed sm:absolute left-3 right-3 sm:left-0 sm:right-0 sm:top-full mt-1 bg-white border border-slate-300 rounded-lg shadow-2xl z-30 max-h-48 overflow-y-auto text-xs divide-y divide-slate-100">
                 </div>
               </div>
             </td>
 
             <!-- Valor Unitario (Deshabilitado, CLP) -->
-            <td class="py-2 px-4">
+            <td class="py-2 px-3 sm:px-4">
               <input type="text" readonly value="$${formatNumberCLP(row.unitario)}" 
                      class="w-full px-2.5 py-1.5 bg-slate-100 border border-slate-200 rounded text-sm text-right font-mono text-slate-600 cursor-not-allowed">
             </td>
 
             <!-- Valor Venta = Cantidad * Valor Unitario (Deshabilitado, CLP) -->
-            <td class="py-2 px-4">
+            <td class="py-2 px-3 sm:px-4">
               <input type="text" readonly value="$${formatNumberCLP(row.subtotal)}" 
                      class="w-full px-2.5 py-1.5 bg-slate-100 border border-slate-200 rounded text-sm text-right font-mono font-bold text-emerald-800 cursor-not-allowed">
             </td>
@@ -1409,18 +1272,15 @@
       return prod ? prod.nombre : '';
     }
 
-    // Buscador predictivo en selector desplegable (RIU 4: >= 3 letras consecutivas)
     function handleProductSearchInput(rowIndex, query) {
       const dropdown = document.getElementById(`prod-dropdown-${rowIndex}`);
       const cleanQ = query.trim().toLowerCase();
 
-      // Regla RIU 4: Solo arroja resultados a partir de 3 letras
       if (cleanQ.length < 3) {
         dropdown.classList.add('hidden');
         return;
       }
 
-      // Regla: Productos con stock 0 quedan deshabilitados y no cargan en el selector
       const matches = STATE.productos.filter(p => 
         p.cantidad > 0 && 
         p.estado === 'Habilitado' && 
@@ -1433,12 +1293,12 @@
         dropdown.innerHTML = matches.map(m => {
           return `
             <div onclick="selectProductForRow(${rowIndex}, '${m.id}')" 
-                 class="p-2.5 hover:bg-emerald-50 cursor-pointer flex justify-between items-center transition">
-              <div>
-                <strong class="text-slate-800">${m.nombre}</strong>
+                 class="p-2.5 hover:bg-emerald-50 cursor-pointer flex justify-between items-center gap-2 transition">
+              <div class="min-w-0">
+                <strong class="text-slate-800 block truncate">${m.nombre}</strong>
                 <span class="block text-[10px] text-slate-400 font-mono">Stock Disp: ${m.cantidad} un.</span>
               </div>
-              <span class="font-bold text-emerald-800 font-mono">$${formatNumberCLP(m.valor)}</span>
+              <span class="font-bold text-emerald-800 font-mono shrink-0">$${formatNumberCLP(m.valor)}</span>
             </div>
           `;
         }).join('');
@@ -1454,7 +1314,6 @@
       STATE.orderFormRows[rowIndex].productoId = prod.id;
       STATE.orderFormRows[rowIndex].unitario = prod.valor;
       
-      // Si la cantidad no está definida, sugerir 1
       if (!STATE.orderFormRows[rowIndex].cantidad || STATE.orderFormRows[rowIndex].cantidad < 1) {
         STATE.orderFormRows[rowIndex].cantidad = 1;
       }
@@ -1470,7 +1329,7 @@
       if (field === 'cantidad') {
         let num = parseInt(val) || 0;
         if (num > 100) {
-          num = 100; // Regla RIU 4: Cantidad máxima 100
+          num = 100;
           showNotification('Aviso de Cantidad', 'La cantidad máxima por producto es 100.');
         }
         if (num < 0) num = 0;
@@ -1485,15 +1344,12 @@
       document.getElementById('pedidoTotalField').value = formatNumberCLP(total);
     }
 
-    // Regla RIU 4: Agregar fila / Eliminar fila
     function handleAddOrderRow() {
       STATE.orderFormRows.push({ cantidad: '', productoId: '', unitario: 0, subtotal: 0 });
       renderOrderTable();
     }
 
     function handleDeleteOrderRow() {
-      // Regla RIU 4: En caso de haber productos ingresados en la fila, no pueden ser eliminados con este botón
-      // Debe haber como mínimo una fila en blanco
       if (STATE.orderFormRows.length <= 1) {
         showNotification('Acción Bloqueada', 'Debe mantenerse al menos una fila en la tabla.');
         return;
@@ -1509,7 +1365,6 @@
       renderOrderTable();
     }
 
-    // Validar y Enviar Pedido (RIU 4)
     function handleSubmitOrder() {
       const nombre = document.getElementById('clientNombre');
       const run = document.getElementById('clientRun');
@@ -1517,7 +1372,6 @@
       const email = document.getElementById('clientEmail');
       const dir = document.getElementById('clientDireccion');
 
-      // Limpiar marcas rojas previas
       [nombre, run, tel, email, dir].forEach(el => el.classList.remove('border-red-500', 'bg-red-50'));
 
       let errors = [];
@@ -1527,14 +1381,12 @@
       if (!email.value.trim()) { errors.push('Correo electrónico'); email.classList.add('border-red-500', 'bg-red-50'); }
       if (!dir.value.trim()) { errors.push('Dirección'); dir.classList.add('border-red-500', 'bg-red-50'); }
 
-      // Validar que haya al menos 1 ítem válido
       const validItems = STATE.orderFormRows.filter(r => r.productoId && r.cantidad > 0);
       if (validItems.length === 0) {
         errors.push('Detalle de Pedido (debe ingresar al menos 1 producto con cantidad)');
       }
 
       if (errors.length > 0) {
-        // Modal de error destacando campos no completados (RIU 4)
         document.getElementById('modalFormErrorText').innerHTML = `
           Los siguientes campos obligatorios están incompletos o requieren corrección:<br>
           <strong class="text-red-700 font-mono text-[11px] block mt-2">${errors.join(' • ')}</strong>
@@ -1543,11 +1395,9 @@
         return;
       }
 
-      // Cálculo del total
       const totalPedido = validItems.reduce((acc, i) => acc + i.subtotal, 0);
 
       if (STATE.editingPedidoIndex !== null) {
-        // Modificación de pedido existente (RIU 5)
         const p = STATE.pedidos[STATE.editingPedidoIndex];
         p.nombre = nombre.value.trim();
         p.run = run.value.trim();
@@ -1565,7 +1415,6 @@
         STATE.editingPedidoIndex = null;
         showNotification('Pedido Modificado', `La orden ${p.id} ha sido actualizada exitosamente.`);
       } else {
-        // Guardar nuevo pedido
         const newId = `PED-${1000 + STATE.pedidos.length + 1}`;
         STATE.pedidos.push({
           id: newId,
@@ -1587,7 +1436,6 @@
         showNotification('Pedido Registrado', `Orden ${newId} generada con total $${formatNumberCLP(totalPedido)}.`);
       }
 
-      // Limpiar formulario y redirigir a Pedidos Ingresados
       executeClearOrderForm();
       navigateView('pedidos-ingresados');
     }
@@ -1614,7 +1462,7 @@
 
     function renderPedidosIngresadosTable() {
       const tbody = document.getElementById('pedidosIngresadosTableBody');
-      selectedPedidoId = null; // Reiniciar selección al renderizar
+      selectedPedidoId = null;
 
       if (STATE.pedidos.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400 italic">No hay pedidos registrados en el sistema.</td></tr>`;
@@ -1624,7 +1472,6 @@
       tbody.innerHTML = STATE.pedidos.map(p => {
         return `
           <tr class="hover:bg-slate-50 transition">
-            <!-- Checkbox de selección única (RIU 5) -->
             <td class="py-3 px-4 text-center">
               <input type="checkbox" name="pedidoCheck" value="${p.id}"
                      onchange="handleSingleCheckboxSelect('pedidoCheck', '${p.id}', this)"
@@ -1640,7 +1487,6 @@
       }).join('');
     }
 
-    // Regla RIU 5, 6, 7: Selección única mediante checkbox (prohibir múltiple)
     function handleSingleCheckboxSelect(groupName, itemId, currentCheckbox) {
       const allChecks = document.querySelectorAll(`input[name="${groupName}"]`);
       if (currentCheckbox.checked) {
@@ -1652,7 +1498,7 @@
         if (groupName === 'procCheck') {
           selectedProcPedidoId = itemId;
           document.getElementById('btnProcPaso1').disabled = false;
-          document.getElementById('btnProcPaso1').className = 'brand-btn-primary px-6 py-2.5 bg-[#F28C28] hover:bg-[#D97619] text-white font-bold text-sm rounded-lg shadow transition flex items-center gap-2 cursor-pointer';
+          document.getElementById('btnProcPaso1').className = 'brand-btn-primary w-full sm:w-auto px-6 py-2.5 bg-[#F28C28] hover:bg-[#D97619] text-white font-bold text-sm rounded-lg shadow transition flex items-center justify-center gap-2 cursor-pointer';
         }
       } else {
         if (groupName === 'pedidoCheck') selectedPedidoId = null;
@@ -1660,13 +1506,12 @@
         if (groupName === 'procCheck') {
           selectedProcPedidoId = null;
           document.getElementById('btnProcPaso1').disabled = true;
-          document.getElementById('btnProcPaso1').className = 'brand-btn-primary px-6 py-2.5 bg-slate-300 text-slate-500 cursor-not-allowed font-bold text-sm rounded-lg transition flex items-center gap-2';
+          document.getElementById('btnProcPaso1').className = 'brand-btn-primary w-full sm:w-auto px-6 py-2.5 bg-slate-300 text-slate-500 cursor-not-allowed font-bold text-sm rounded-lg transition flex items-center justify-center gap-2';
         }
       }
     }
 
     function handleEditPedidoSelected() {
-      // Regla: El sistema debe exigir seleccionar una fila antes de editar
       if (!selectedPedidoId) {
         document.getElementById('selectWarningText').innerText = 'Debe seleccionar un pedido con su checkbox antes de presionar «Editar».';
         document.getElementById('modalSelectWarning').classList.remove('hidden');
@@ -1679,7 +1524,6 @@
       const p = STATE.pedidos[pIndex];
       STATE.editingPedidoIndex = pIndex;
 
-      // Cargar en vista de pedidos (RIU 4 & 5)
       navigateView('pedidos');
       document.getElementById('pedidoFormTitle').innerText = `Modificando Pedido: ${p.id}`;
       document.getElementById('pedidoSubmitBtnText').innerText = 'Actualizar Cambios';
@@ -1696,7 +1540,6 @@
         subtotal: i.subtotal
       }));
 
-      // Mantener al menos 5 filas
       while (STATE.orderFormRows.length < 5) {
         STATE.orderFormRows.push({ cantidad: '', productoId: '', unitario: 0, subtotal: 0 });
       }
@@ -1794,8 +1637,6 @@
       document.getElementById('prodFormCantidad').value = p.cantidad;
       document.getElementById('prodFormEstado').value = p.estado;
 
-      // Regla de Negocio RIU 6.3:
-      // El valor de un producto se puede modificar siempre y cuando no esté deshabilitado y no sea usado en pedidos ni histórico
       const valorInput = document.getElementById('prodFormValor');
       const valorHelp = document.getElementById('prodFormValorHelp');
       valorInput.value = p.valor;
@@ -1825,12 +1666,10 @@
         return;
       }
 
-      // Regla RIU 6: Si un producto llega a tener cantidad 0 queda deshabilitado automáticamente
       if (cant === 0) {
         est = 'Deshabilitado';
       }
 
-      // Regla RIU 6: Los productos se podrán deshabilitar si no están siendo usados en pedidos
       if (STATE.editingProdIndex !== null) {
         const currentProd = STATE.productos[STATE.editingProdIndex];
         if (currentProd.enUso && est === 'Deshabilitado' && cant > 0) {
@@ -1905,7 +1744,7 @@
       const tbody = document.getElementById('procPaso1TableBody');
       selectedProcPedidoId = null;
       document.getElementById('btnProcPaso1').disabled = true;
-      document.getElementById('btnProcPaso1').className = 'brand-btn-primary px-6 py-2.5 bg-slate-300 text-slate-500 cursor-not-allowed font-bold text-sm rounded-lg transition flex items-center gap-2';
+      document.getElementById('btnProcPaso1').className = 'brand-btn-primary w-full sm:w-auto px-6 py-2.5 bg-slate-300 text-slate-500 cursor-not-allowed font-bold text-sm rounded-lg transition flex items-center justify-center gap-2';
 
       tbody.innerHTML = STATE.pedidos.map(p => {
         return `
@@ -1938,7 +1777,6 @@
       document.getElementById('subview-proc-paso1').classList.add('hidden');
       document.getElementById('subview-proc-paso2').classList.remove('hidden');
 
-      // Cargar datos en modo solo lectura (RIU 7)
       document.getElementById('p2PedidoNum').innerText = p.id;
       document.getElementById('p2ClientNombre').innerText = p.nombre;
       document.getElementById('p2ClientRun').innerText = p.run;
@@ -1947,7 +1785,6 @@
       document.getElementById('p2ClientDireccion').innerText = p.direccion;
       document.getElementById('p2TotalFacturado').innerText = `$${formatNumberCLP(p.total)}`;
 
-      // Render items
       document.getElementById('p2ItemsTableBody').innerHTML = p.items.map(it => `
         <tr>
           <td class="p-2.5 font-mono">${it.cantidad} un.</td>
@@ -1957,7 +1794,6 @@
         </tr>
       `).join('');
 
-      // Reiniciar selectores dependientes (RIU 7)
       const selVB = document.getElementById('selectVB');
       const selEnv = document.getElementById('selectEnviar');
       const btnAceptar = document.getElementById('btnAceptarProc');
@@ -1968,10 +1804,9 @@
       selEnv.className = 'w-full px-3 py-2.5 text-sm rounded-lg border border-slate-300 focus:border-[#114031] outline-none bg-slate-100 text-slate-400 cursor-not-allowed';
       
       btnAceptar.disabled = true;
-      btnAceptar.className = 'brand-btn-primary px-8 py-2.5 bg-slate-300 text-slate-500 cursor-not-allowed text-sm font-bold rounded-lg transition flex items-center gap-2';
+      btnAceptar.className = 'brand-btn-primary w-full sm:w-auto px-8 py-2.5 bg-slate-300 text-slate-500 cursor-not-allowed text-sm font-bold rounded-lg transition flex items-center justify-center gap-2';
     }
 
-    // Regla RIU 7: Selector Enviar permanece deshabilitado hasta elegir opción en VB
     function handleVBChange() {
       const selVB = document.getElementById('selectVB');
       const selEnv = document.getElementById('selectEnviar');
@@ -1991,7 +1826,6 @@
       checkProcesarComplete();
     }
 
-    // Regla RIU 7: Botón Aceptar restringido a completar ambos selectores
     function checkProcesarComplete() {
       const selVB = document.getElementById('selectVB').value;
       const selEnv = document.getElementById('selectEnviar').value;
@@ -1999,10 +1833,10 @@
 
       if (selVB !== '' && selEnv !== '') {
         btn.disabled = false;
-        btn.className = 'brand-btn-primary px-8 py-2.5 bg-[#F28C28] hover:bg-[#D97619] text-white text-sm font-bold rounded-lg shadow-md transition flex items-center gap-2 cursor-pointer';
+        btn.className = 'brand-btn-primary w-full sm:w-auto px-8 py-2.5 bg-[#F28C28] hover:bg-[#D97619] text-white text-sm font-bold rounded-lg shadow-md transition flex items-center justify-center gap-2 cursor-pointer';
       } else {
         btn.disabled = true;
-        btn.className = 'brand-btn-primary px-8 py-2.5 bg-slate-300 text-slate-500 cursor-not-allowed text-sm font-bold rounded-lg transition flex items-center gap-2';
+        btn.className = 'brand-btn-primary w-full sm:w-auto px-8 py-2.5 bg-slate-300 text-slate-500 cursor-not-allowed text-sm font-bold rounded-lg transition flex items-center justify-center gap-2';
       }
     }
 
@@ -2046,7 +1880,7 @@
     }
 
     /* -------------------------------------------------------------
-       11. UTILIDADES, MODALES Y MODO WIREFRAME (1920x1080)
+       11. UTILIDADES Y MODALES
        ------------------------------------------------------------- */
     function closeGenericModal(modalId) {
       document.getElementById(modalId).classList.add('hidden');
@@ -2066,23 +1900,6 @@
     function formatNumberCLP(val) {
       if (!val) return '0';
       return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-    }
-
-    // Alternar entre Mockup de Alta Fidelidad y Wireframe (Boceto Grayscale)
-    function toggleWireframeMode() {
-      STATE.isWireframe = !STATE.isWireframe;
-      const body = document.body;
-      const btnText = document.getElementById('wireframeBtnText');
-
-      if (STATE.isWireframe) {
-        body.classList.add('wireframe-mode');
-        btnText.innerText = 'Ver en Modo Mockup Alta Fidelidad';
-        showNotification('Modo Wireframe Activado', 'Esquema monocromático para captura y análisis arquitectural.');
-      } else {
-        body.classList.remove('wireframe-mode');
-        btnText.innerText = 'Ver en Modo Wireframe';
-        showNotification('Modo Mockup Activado', 'Paleta 60-30-10 con fidelidad visual corporativa.');
-      }
     }
   </script>
 </body>
