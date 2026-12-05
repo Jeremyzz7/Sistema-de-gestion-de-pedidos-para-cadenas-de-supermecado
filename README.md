@@ -19,7 +19,7 @@ Interfaces de usuario (frontend) para el sistema de gestión de pedidos de una c
 8. [Estructura del repositorio y decisiones técnicas](#8-estructura-del-repositorio-y-decisiones-técnicas)
 9. [Uso de IA y prompts](#9-uso-de-ia-y-prompts)
 10. [Plan de pruebas](#10-plan-de-pruebas)
-11. [Documentación relacionada](#12-documentación-relacionada)
+11. [Documentación relacionada](#11-documentación-relacionada)
 
 ---
 
