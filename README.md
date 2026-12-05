@@ -64,14 +64,6 @@ Interfaces de usuario (frontend) para el sistema de gestión de pedidos de una c
 
 3. Iniciar sesión con alguno de los perfiles de la sección siguiente.
 
-**Alternativa con servidor local.** Si el navegador bloquea la carga de las vistas al abrir el archivo directamente (`file://`), levantar un servidor local desde la carpeta del proyecto y abrir `http://localhost:8000`:
-
-```bash
-python -m http.server 8000
-```
-
-También sirve la extensión **Live Server** de Visual Studio Code.
-
 ## 4. Credenciales de prueba
 
 | Perfil | Usuario | Contraseña |
