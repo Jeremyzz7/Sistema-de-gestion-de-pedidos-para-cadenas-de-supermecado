@@ -40,11 +40,11 @@ Interfaces de usuario (frontend) para el sistema de gestión de pedidos de una c
 ## 2. Equipo
 
 | Integrante | Rol en el equipo | Aportes principales |
-| --- | --- | --- |
-| **Jeremy Gaete** | **Jefe de Grupo** · administrador del repositorio | Toma de decisiones, coordinación interna y entrega formal de los productos. `COMPLETAR: aportes técnicos` |
-| Benjamín Aravena | `COMPLETAR` | `COMPLETAR` |
-| Oscar Gómez | `COMPLETAR` | `COMPLETAR` |
-| Samuel Rivera Araya | `COMPLETAR` | `COMPLETAR` |
+
+| **Jeremy Gaete** | **Jefe de Grupo** · administrador del repositorio |
+| Benjamín Aravena | 
+| Oscar Gómez | 
+| Samuel Rivera Araya |
 
 > Sugerencia para completar los aportes: agrupar por módulo (base y control de acceso, módulo `user`, módulo `admin`, refactorización y plan de pruebas, informe).
 
