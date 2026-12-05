@@ -76,8 +76,8 @@ También sirve la extensión **Live Server** de Visual Studio Code.
 
 | Perfil | Usuario | Contraseña |
 | --- | --- | --- |
-| `admin` | `COMPLETAR` | `COMPLETAR` |
-| `user` | `COMPLETAR` | `COMPLETAR` |
+| `admin` | `admin` | `1234` |
+| `user` | `user` | `1234` |
 
 - Son credenciales **de prueba** para la evaluación; no corresponden a cuentas reales.
 - Tras **3 intentos fallidos** de inicio de sesión aparece el modal «¡Cuenta bloqueada!». El botón «Entendido» reinicia el contador.
