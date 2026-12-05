@@ -143,19 +143,6 @@ La matriz de trazabilidad **Interfaces × RIU**, con cobertura total o parcial y
 
 ## 8. Estructura del repositorio y decisiones técnicas
 
-```text
-Sistema-de-gestion-de-pedidos-para-cadenas-de-supermecado/
-├── index.html          # Plantilla única: HEAD, BODY dinámico y FOOT
-├── README.md           # Este archivo
-├── css/
-│   └── styles.css      # Estilos externos: variables, componentes y diseño responsivo
-└── js/
-    ├── auth.js         # Login, intentos, bloqueo, sesión y logout
-    ├── router.js       # Navegación por perfil y verificación de sesión y rol
-    ├── pedidos.js      # Perfil user: Pedidos y Pedidos ingresados
-    └── admin.js        # Perfil admin: Productos y Procesamiento de pedido
-```
-
 **Decisiones técnicas**
 
 - **HTML5, CSS3 y JavaScript nativo (sin frameworks de JavaScript):** los RIU piden comportamiento de interfaz (validaciones, cálculos, modales, control de acceso) que no requiere servidor, y el sistema se ejecuta directamente en el navegador.
