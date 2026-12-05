@@ -40,6 +40,7 @@ Interfaces de usuario (frontend) para el sistema de gestión de pedidos de una c
 ## 2. Equipo
 
 | Integrantes del grupo de trabajo |
+
 | **Jeremy Gaete** | **Jefe de Grupo** · administrador del repositorio |
 
 | Benjamín Aravena | 
@@ -47,8 +48,6 @@ Interfaces de usuario (frontend) para el sistema de gestión de pedidos de una c
 | Oscar Gómez | 
 
 | Samuel Rivera Araya |
-
-> Sugerencia para completar los aportes: agrupar por módulo (base y control de acceso, módulo `user`, módulo `admin`, refactorización y plan de pruebas, informe).
 
 ## 3. Cómo ejecutar el sistema
 
