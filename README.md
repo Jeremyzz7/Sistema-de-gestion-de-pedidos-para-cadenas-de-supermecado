@@ -190,22 +190,7 @@ Casos límite destacados: 2 vs. 3 intentos fallidos de login, 2 vs. 3 letras en 
 
 Cada caso se traza a un RIU. La tabla completa, con sus resultados y evidencias visuales, está en el informe.
 
-## 11. Hitos y control de versiones
-
-Los avances se suben de forma incremental a este repositorio, según la planificación de tres semanas:
-
-| Semana | Hito | Contenido | RIU |
-| --- | --- | --- | --- |
-| 1 | 1 | Conformación del equipo, Jefe de Grupo, repositorio público y corrección de la Evaluación 2 | — |
-| 1 | 2 | Diseño de prompts (RECETA), maquetación base, Login y control de acceso por perfiles | 1, 2, 3, 8, 9, 10 |
-| 2 | 3 | Perfil `user`: Pedidos y Pedidos ingresados | 4, 5 |
-| 2 | 4 | Perfil `admin`: Productos y Procesamiento de pedido | 6, 7 |
-| 3 | 5 | Refactorización, diseño responsivo y ejecución del plan de pruebas | 1–10 |
-| 3 | 6 | Matriz de trazabilidad, informe final y cierre de commits | — |
-
-El historial completo está en la pestaña **Commits** del repositorio.
-
-## 12. Documentación relacionada
+## 11. Documentación relacionada
 
 - **Informe de la Evaluación 3** (DOCX y PDF): entregado en Educandus por el Jefe de Grupo.
 - Informe de la Evaluación 1 e informe de la Evaluación 2 (con las correcciones aplicadas): documentación de diseño que sirve de base a esta implementación.
